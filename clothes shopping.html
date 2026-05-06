@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopee Student Store - 16:9</title>
+    <style>
+        :root { 
+            --shopee-orange: #ee4d2d; 
+            --pastel-pink: #ffcad4; 
+            --soft-blue: #a2d2ff;
+            --soft-gray: #f8f9fa; 
+        }
+        
+        body { 
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', sans-serif; 
+            background: linear-gradient(135deg, #ffe5d9 0%, #ffcad4 100%);
+            margin: 0; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* 16:9 Aspect Ratio Container */
+        #game-container {
+            width: 95vw;
+            max-width: 1280px;
+            aspect-ratio: 16 / 9;
+            background: white; 
+            border: 8px solid var(--shopee-orange);
+            border-radius: 30px; 
+            position: relative; 
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+        }
+
+        header { 
+            background: var(--shopee-orange); 
+            color: white; 
+            padding: 10px; 
+            font-size: 28px; 
+            text-align: center; 
+            font-weight: bold; 
+            border-bottom: 4px solid #d32f2f;
+            flex-shrink: 0;
+        }
+
+        .controls {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            z-index: 8000;
+            display: flex;
+            gap: 10px;
+        }
+
+        .control-btn {
+            background: white;
+            border: 2px solid var(--shopee-orange);
+            border-radius: 10px;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .home-icon { 
+            position: absolute; 
+            top: 5px; 
+            right: 15px; 
+            font-size: 35px; 
+            cursor: pointer; 
+            z-index: 7000;
+            line-height: 1;
+        }
+
+        #budget-display {
+            background: rgba(255, 241, 237, 0.95); 
+            padding: 8px; 
+            display: flex; 
+            justify-content: center; 
+            gap: 40px;
+            font-size: 24px; 
+            border-bottom: 2px dashed var(--shopee-orange); 
+            color: #d32f2f; 
+            font-weight: bold;
+        }
+
+        /* Views */
+        .view-content {
+            flex-grow: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Category Grid - Home */
+        #home-view { 
+            padding: 20px; 
+            display: grid; 
+            grid-template-columns: repeat(6, 1fr); 
+            gap: 15px; 
+            height: 100%;
+        }
+
+        .sticker { 
+            background: #fff; 
+            border: 4px solid #f0f0f0; 
+            border-radius: 20px; 
+            padding: 10px; 
+            cursor: pointer; 
+            text-align: center; 
+            transition: 0.2s; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .sticker:hover { transform: scale(1.05); }
+        .sticker img { max-width: 80%; max-height: 80px; filter: grayscale(100%); object-fit: contain;}
+        .sticker.unlocked img { filter: grayscale(0%); }
+
+        /* Spelling View */
+        #spell-view { display: none; padding: 20px; text-align: center; }
+        #word-display { 
+            font-size: 50px; 
+            height: 60px; 
+            width: 70%; 
+            margin: 10px auto; 
+            border-bottom: 5px dashed var(--pastel-pink); 
+            letter-spacing: 10px; 
+            color: #ee4d2d; 
+            text-transform: uppercase;
+        }
+
+        /* Keyboard */
+        .keyboard { display: flex; flex-direction: column; gap: 8px; align-items: center; margin-top: 15px; }
+        .kb-row { display: flex; gap: 6px; }
+        .key { 
+            border: 1px solid #eee; 
+            padding: 5px; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            min-width: 45px; 
+            background: white;
+            box-shadow: 0 3px #e0e0e0;
+        }
+        .key .big-letter { font-size: 20px; font-weight: bold; display: block; }
+        .key .small-letter { font-size: 12px; color: #ee4d2d; display: block; }
+
+        /* Product Cards - No Scroll Layout */
+        #shop-view { display: none; height: 100%; }
+        .product-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); 
+            gap: 10px; 
+            padding: 15px; 
+            height: 100%;
+            align-content: center;
+        }
+        .item-card { 
+            border: 2px solid #f9f9f9; 
+            border-radius: 15px; 
+            padding: 10px; 
+            background: white; 
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .item-card img { height: 80px; width: auto; object-fit: contain; margin: 0 auto; }
+        .price-tag { color: #ee4d2d; font-size: 18px; font-weight: bold; margin: 5px 0; }
+
+        #checkout-view { display: none; padding: 20px; text-align: center; }
+        
+        .bottom-bar { 
+            background: white; 
+            border-top: 3px solid var(--shopee-orange); 
+            padding: 10px; 
+            display: flex; 
+            justify-content: space-around; 
+            align-items: center; 
+            flex-shrink: 0;
+        }
+        .checkout-btn { background: var(--shopee-orange); color: white; border: none; padding: 10px 30px; border-radius: 15px; cursor: pointer; font-size: 20px; font-weight: bold; }
+        
+        #voucher-popup {
+            display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: white; border: 8px solid var(--shopee-orange); border-radius: 30px;
+            padding: 30px; z-index: 8000; text-align: center;
+        }
+
+        #success-overlay {
+            display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:white; z-index:9999; flex-direction:column; align-items:center; justify-content:center;
+        }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <div class="controls">
+        <button class="control-btn" onclick="toggleFullScreen()">⛶ Fullscreen</button>
+    </div>
+    
+    <header>shopee student store</header>
+    <div class="home-icon" onclick="goHome()">🏠</div>
+    
+    <div id="budget-display">
+        <span>💰 budget: <b id="total-val">0</b></span>
+        <span>💵 change: <b id="change-val">0</b></span>
+    </div>
+
+    <div id="voucher-popup">
+        <h1 style="color:var(--shopee-orange); margin:0;">✨ BIG WIN! ✨</h1>
+        <h2 id="win-amount" style="font-size: 60px; margin:10px 0;">0</h2>
+    </div>
+
+    <div class="view-content">
+        <div id="home-view-wrapper">
+            <div style="display:flex; justify-content:center; gap:20px; margin: 15px 0;">
+                <img src="shopee.png" style="width:70px; cursor:pointer;" onclick="revealVoucher(this)">
+                <img src="shopp.png" style="width:70px; cursor:pointer;" onclick="revealVoucher(this)">
+                <img src="shopee.png" style="width:70px; cursor:pointer;" onclick="revealVoucher(this)">
+                <img src="shopp.png" style="width:70px; cursor:pointer;" onclick="revealVoucher(this)">
+            </div>
+            
+            <div id="home-view">
+                <div class="sticker" id="s-dress" onclick="startSpelling('dress', 'dress1.png')"><img src="dress1.png"></div>
+                <div class="sticker" id="s-skirt" onclick="startSpelling('skirt', 'skirt.png')"><img src="skirt.png"></div>
+                <div class="sticker" id="s-sweater" onclick="startSpelling('sweater', 'sweater.png')"><img src="sweater.png"></div>
+                <div class="sticker" id="s-shirt" onclick="startSpelling('shirt', 'shirt.png')"><img src="shirt.png"></div>
+                <div class="sticker" id="s-pants" onclick="startSpelling('pants', 'pants2.png')"><img src="pants2.png"></div>
+                <div class="sticker" id="s-shorts" onclick="startSpelling('shorts', 'shorts1.png')"><img src="shorts1.png"></div>
+                <div class="sticker" id="s-sneakers" onclick="startSpelling('sneakers', 'sneakers.png')"><img src="sneakers.png"></div>
+                <div class="sticker" id="s-socks" onclick="startSpelling('socks', 'socks.png')"><img src="socks.png"></div>
+                <div class="sticker" id="s-shoes" onclick="startSpelling('shoes', 'shoess.png')"><img src="shoess.png"></div>
+                <div class="sticker" id="s-t-shirt" onclick="startSpelling('t-shirt', 't-shirt.png')"><img src="t-shirt.png"></div>
+                <div class="sticker" id="s-nike" onclick="startSpelling('nike', 'nike.png')"><img src="nike.png"></div>
+                <div class="sticker" id="s-voucher" onclick="startSpelling('voucher', 'voucher.png')"><img src="voucher.png"></div>
+            </div>
+        </div>
+
+        <div id="spell-view">
+            <div style="background: #fff; border-radius: 20px; padding: 10px; display: inline-block; box-shadow: 0 5px 0 #eee;">
+                <img id="spell-img" style="height:120px; width:auto; object-fit:contain;">
+            </div>
+            <div id="word-display"></div>
+            <div class="keyboard" id="keyboard"></div>
+        </div>
+
+        <div id="shop-view"><div class="product-grid" id="items"></div></div>
+
+        <div id="checkout-view">
+            <h2 style="color:var(--shopee-orange); margin:5px;">Your Shopping Bag 🛍️</h2>
+            <div id="cart-items-display" style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:15px; max-height: 200px; overflow-y: auto;"></div>
+            <h3 id="final-change-text" style="color:#d32f2f; margin:10px;"></h3>
+            <button onclick="placeOrder()" class="checkout-btn">BUY NOW</button>
+        </div>
+
+        <div id="success-overlay">
+            <img src="bag.png" style="width:150px;">
+            <h1 style="color:var(--shopee-orange); font-size: 50px; margin:10px;">Success! 🎈</h1>
+            <button onclick="location.reload()" class="checkout-btn">Shop Again</button>
+        </div>
+    </div>
+
+    <div class="bottom-bar">
+        <span style="font-size:24px;">🛒 Bag: <b id="cart-count" style="color:var(--shopee-orange)">0</b></span>
+        <button class="checkout-btn" onclick="showCheckout()">CHECK OUT</button>
+    </div>
+</div>
+
+<audio id="soundCash" src="cash.mp3"></audio>
+<audio id="soundCashhh" src="cashhh.mp3"></audio>
+
+<script>
+    let currentWord = ""; let typed = ""; let cart = []; let budget = 0; let change = 0;
+
+    const itemPrices = {
+        'dress': 450, 'skirt': 280, 'sweater': 350, 'shirt': 180,
+        'pants': 300, 'shorts': 200, 'sneakers': 500, 'socks': 100,
+        'shoes': 550, 't-shirt': 150, 'nike': 800, 'voucher': 50
+    };
+
+    const inventory = {
+        'dress': ['dress.png', 'dress1.png', 'dress2.png', 'dress4.png', 'dress5.png', 'dress44.png', 'dress111.png'],
+        'skirt': ['skirt.png', 'skirt2.png', 'skirt3.png', 'skirt4.png'],
+        'sweater': ['sweater.png', 'sweater1.png', 'sweater3.png'],
+        'shirt': ['shirt.png', 'shirtss.png', 'shirtsss.png'],
+        'pants': ['pants2.png', 'pants3.png'],
+        'shorts': ['shorts.png', 'shorts1.png', 'shorts3.png', 'shorts5.png', 'shorts6.png', 'shorts11.png', 'shorts33.png'],
+        'sneakers': ['sneakers.png', 'sneakerss.png', 'sn.png', 'snn.png'],
+        'socks': ['socks.png', 'sockss.png', 'kss.png', 'scks.png', 'ss.png', 'sss.png', 'white.png'],
+        'shoes': ['shoess.png', 'shs.png', 'asd.png'],
+        't-shirt': ['t-shirt.png'],
+        'nike': ['nike.png'],
+        'voucher': ['voucher.png']
+    };
+
+    function toggleFullScreen() {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen();
+        } else {
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        }
+    }
+
+    function goHome() {
+        document.getElementById('spell-view').style.display = 'none';
+        document.getElementById('shop-view').style.display = 'none';
+        document.getElementById('checkout-view').style.display = 'none';
+        document.getElementById('home-view-wrapper').style.display = 'block';
+    }
+
+    function revealVoucher(el) {
+        const amounts = [3000, 5000, 7000, 9000];
+        budget = amounts[Math.floor(Math.random() * amounts.length)];
+        change = budget;
+        document.getElementById('total-val').innerText = budget;
+        document.getElementById('change-val').innerText = change;
+        document.getElementById('win-amount').innerText = "₱" + budget;
+        try { document.getElementById('soundCashhh').play(); } catch(e){}
+        el.style.visibility = "hidden";
+        const pop = document.getElementById('voucher-popup');
+        pop.style.display = 'block';
+        setTimeout(() => pop.style.display = 'none', 2000);
+    }
+
+    function startSpelling(word, img) {
+        if(budget === 0) return alert("🎁 Pick a Shopee bag to get your budget first!");
+        currentWord = word.toLowerCase(); typed = "";
+        document.getElementById('home-view-wrapper').style.display = 'none';
+        document.getElementById('spell-view').style.display = 'block';
+        document.getElementById('spell-img').src = img;
+        updateDisplay();
+    }
+
+    function handleKey(c) {
+        let keyChar = c.toLowerCase();
+        let targetChar = currentWord[typed.length].toLowerCase();
+        if(keyChar === targetChar) {
+            typed += currentWord[typed.length];
+            updateDisplay();
+            if(typed.toLowerCase() === currentWord.toLowerCase()) {
+                document.getElementById('s-'+currentWord).classList.add('unlocked');
+                setTimeout(openShop, 600);
+            }
+        }
+    }
+
+    function updateDisplay() { 
+        document.getElementById('word-display').innerText = typed; 
+    }
+
+    function openShop() {
+        document.getElementById('spell-view').style.display = 'none';
+        document.getElementById('shop-view').style.display = 'block';
+        const grid = document.getElementById('items'); grid.innerHTML = "";
+        const price = itemPrices[currentWord];
+        
+        inventory[currentWord].forEach(img => {
+            grid.innerHTML += `
+                <div class="item-card">
+                    <img src="${img}">
+                    <span class="price-tag">₱ ${price}</span>
+                    <button class="checkout-btn" style="font-size:12px; padding:5px 10px;" onclick="addToCart('${img}', ${price})">ADD TO BAG</button>
+                </div>`;
+        });
+    }
+
+    function addToCart(img, price) {
+        if(change < price) return alert("❌ Not enough money!");
+        change -= price; cart.push(img);
+        document.getElementById('cart-count').innerText = cart.length;
+        document.getElementById('change-val').innerText = change;
+        try { document.getElementById('soundCash').play(); } catch(e){}
+    }
+
+    function showCheckout() {
+        if(cart.length === 0) return alert("🛒 Your bag is empty!");
+        document.getElementById('home-view-wrapper').style.display = 'none';
+        document.getElementById('shop-view').style.display = 'none';
+        document.getElementById('checkout-view').style.display = 'block';
+        const list = document.getElementById('cart-items-display'); list.innerHTML = "";
+        cart.forEach(img => list.innerHTML += `<img src="${img}" style="width:60px; border:2px solid #ee4d2d; border-radius:10px; background:white; padding:5px; height:60px; object-fit:contain;">`);
+        document.getElementById('final-change-text').innerText = "Remaining Change: ₱ " + change;
+    }
+
+    function placeOrder() { 
+        try { document.getElementById('soundCashhh').play(); } catch(e){}
+        document.getElementById('success-overlay').style.display = 'flex'; 
+    }
+
+    // Keyboard Setup
+    const layout = ["QWERTYUIOP", "ASDFGHJKL-", "ZXCVBNM"];
+    const kb = document.getElementById('keyboard');
+    layout.forEach((row, i) => {
+        const div = document.createElement('div'); div.className = 'kb-row';
+        row.split('').forEach(char => {
+            const b = document.createElement('button'); b.className = 'key';
+            b.innerHTML = `<span class="small-letter">${char.toLowerCase()}</span><span class="big-letter">${char}</span>`;
+            b.onclick = () => handleKey(char);
+            div.appendChild(b);
+        });
+        if(i === 2) {
+            const erase = document.createElement('button'); erase.className = 'key'; erase.innerHTML = `<span class="big-letter">Del</span>`;
+            erase.style.background = "#ffadad";
+            erase.onclick = () => { typed = typed.slice(0,-1); updateDisplay(); };
+            div.appendChild(erase);
+        }
+        kb.appendChild(div);
+    });
+</script>
+</body>
+</html>
