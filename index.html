@@ -82,9 +82,6 @@
             box-shadow: 0 4px 0 var(--shopee-orange);
         }
 
-        .btn-icon:hover { transform: scale(1.1); background: #fff1ed; }
-        .btn-icon:active { transform: translateY(4px); box-shadow: 0 0 0; }
-
         #budget-display {
             background: rgba(255, 241, 237, 0.98); 
             padding: 20px; 
@@ -101,109 +98,63 @@
         }
 
         .cart-selector {
-            display: flex; 
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 60px;
-            background: #fff5f0;
+            display: flex; flex-direction: column; align-items: center; padding: 60px; background: #fff5f0;
         }
 
-        .cart-hero {
-            font-size: 200px;
-            cursor: pointer;
-            transition: 0.3s;
-            filter: drop-shadow(5px 10px 15px rgba(0,0,0,0.1));
-        }
+        .cart-hero { font-size: 200px; cursor: pointer; filter: drop-shadow(5px 10px 15px rgba(0,0,0,0.1)); }
 
-        #home-view { 
-            padding: 40px; 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
-            gap: 25px; 
-        }
+        #home-view { padding: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; }
 
         .sticker { 
-            background: #fff; 
-            border: 6px solid #f0f0f0; 
-            border-radius: 35px; 
-            padding: 20px; 
-            cursor: pointer; 
-            text-align: center; 
-            transition: 0.3s;
-            box-shadow: 0 10px 0 #f0f0f0;
+            background: #fff; border: 6px solid #f0f0f0; border-radius: 35px; padding: 20px; 
+            cursor: pointer; text-align: center; box-shadow: 0 10px 0 #f0f0f0;
         }
-
         .sticker img { width: 140px; height: 140px; filter: grayscale(100%); object-fit: contain;}
         .sticker.unlocked img { filter: grayscale(0%); }
         .sticker p { font-size: 28px; margin: 10px 0 0 0; font-weight: bold; color: #555; }
 
         #spell-view { display: none; padding: 40px; text-align: center; }
         #word-display { 
-            font-size: 100px; 
-            height: 140px; 
-            margin: 20px auto; 
-            border-bottom: 8px dashed var(--pastel-pink); 
-            letter-spacing: 20px; 
-            color: var(--shopee-orange); 
-            text-transform: uppercase;
+            font-size: 100px; height: 140px; margin: 20px auto; border-bottom: 8px dashed var(--pastel-pink); 
+            letter-spacing: 20px; color: var(--shopee-orange); text-transform: uppercase;
         }
 
         .keyboard { display: flex; flex-direction: column; gap: 15px; align-items: center; margin-top: 40px; }
         .kb-row { display: flex; gap: 12px; }
-        .key { 
-            border: 2px solid #ddd; 
-            padding: 15px; 
-            border-radius: 18px; 
-            cursor: pointer; 
-            min-width: 75px; 
-            background: white;
-            box-shadow: 0 8px #e0e0e0;
-            font-size: 35px;
-            font-weight: bold;
-        }
+        .key { border: 2px solid #ddd; padding: 15px; border-radius: 18px; cursor: pointer; min-width: 75px; background: white; box-shadow: 0 8px #e0e0e0; font-size: 35px; font-weight: bold; }
 
         #shop-view { display: none; }
-        .product-grid { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
-            gap: 40px; 
-            padding: 50px; 
-        }
-        .item-card { 
-            border: 5px solid #f9f9f9; 
-            border-radius: 40px; 
-            padding: 30px; 
-            background: white; 
-            text-align: center; 
-        }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; padding: 50px; }
+        .item-card { border: 5px solid #f9f9f9; border-radius: 40px; padding: 30px; background: white; text-align: center; }
         .item-card img { width: 220px; height: 220px; object-fit: contain; }
 
-        #checkout-view { display: none; padding: 50px; text-align: center; }
+        /* CHECKOUT STYLING */
+        #checkout-view { display: none; padding: 50px; }
+        .receipt-container {
+            max-width: 900px; margin: 0 auto; background: #fafafa; border: 4px solid #eee; border-radius: 30px; padding: 40px;
+        }
+        .receipt-row {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 20px 0; border-bottom: 2px solid #ddd; font-size: 30px;
+        }
+        .receipt-item-info { display: flex; align-items: center; gap: 20px; flex: 1; }
+        .receipt-img { width: 100px; height: 100px; object-fit: contain; background: white; border-radius: 15px; padding: 10px; border: 2px solid #eee; }
+        .receipt-math { font-family: monospace; color: #555; margin-left: 20px; font-weight: bold; }
+        .receipt-subtotal { font-weight: bold; color: var(--shopee-orange); min-width: 150px; text-align: right; }
         
+        .total-section {
+            margin-top: 30px; text-align: right; border-top: 5px double var(--shopee-orange); padding-top: 20px;
+        }
+
         .bottom-bar { 
-            margin-top: auto;
-            background: white; 
-            border-top: 6px solid var(--shopee-orange); 
-            padding: 30px; 
-            display: flex; 
-            justify-content: space-around; 
-            align-items: center; 
-            position: sticky;
-            bottom: 0;
-            z-index: 5000;
+            margin-top: auto; background: white; border-top: 6px solid var(--shopee-orange); 
+            padding: 30px; display: flex; justify-content: space-around; align-items: center; 
+            position: sticky; bottom: 0; z-index: 5000;
         }
 
         .checkout-btn { 
-            background: var(--shopee-orange); 
-            color: white; 
-            border: none; 
-            padding: 20px 60px; 
-            border-radius: 30px; 
-            cursor: pointer; 
-            font-size: 35px; 
-            font-weight: bold; 
-            box-shadow: 0 8px 0 #b33921;
+            background: var(--shopee-orange); color: white; border: none; padding: 20px 60px; 
+            border-radius: 30px; cursor: pointer; font-size: 35px; font-weight: bold; box-shadow: 0 8px 0 #b33921;
         }
 
         #voucher-popup {
@@ -268,10 +219,17 @@
     </div>
 
     <div id="checkout-view">
-        <h2 style="color:var(--shopee-orange); font-size:60px;">Your Shopping Bag 🛍️</h2>
-        <div id="cart-items-display" style="display:flex; flex-wrap:wrap; justify-content:center; gap:25px; margin-bottom:40px;"></div>
-        <h3 id="final-change-text" style="font-size:50px; color:var(--dark-red);"></h3>
-        <button onclick="placeOrder()" class="checkout-btn" style="padding: 30px 100px;">BUY NOW</button>
+        <h2 style="color:var(--shopee-orange); font-size:60px; text-align: center;">Checkout 🛍️</h2>
+        <div class="receipt-container">
+            <div id="receipt-list"></div>
+            <div class="total-section">
+                <div style="font-size: 30px; color: #777;">Grand Total: <b id="receipt-total" style="color:black; font-size:45px;">$0</b></div>
+                <div id="final-change-text" style="font-size:35px; color:var(--dark-red); margin-top:10px;"></div>
+            </div>
+        </div>
+        <div style="text-align:center; margin-top: 40px;">
+            <button onclick="placeOrder()" class="checkout-btn" style="padding: 30px 120px;">PLACE ORDER</button>
+        </div>
     </div>
 
     <div id="success-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:white; z-index:9999; flex-direction:column; align-items:center; justify-content:center;">
@@ -351,14 +309,15 @@
                 <div class="item-card">
                     <img src="${img}">
                     <span style="color:var(--shopee-orange); font-size:45px; display:block; margin:20px 0;">$${price}</span>
-                    <button class="checkout-btn" style="font-size:24px; padding:15px 40px;" onclick="addToCart('${img}', ${price})">ADD TO BAG</button>
+                    <button class="checkout-btn" style="font-size:24px; padding:15px 40px;" onclick="addToCart('${img}', '${currentWord}', ${price})">ADD TO BAG</button>
                 </div>`;
         });
     }
 
-    function addToCart(img, price) {
+    function addToCart(img, type, price) {
         if(change < price) return alert("❌ Not enough money!");
-        change -= price; cart.push(img);
+        change -= price; 
+        cart.push({img, type, price});
         document.getElementById('cart-count').innerText = cart.length;
         document.getElementById('change-val').innerText = "$" + change;
     }
@@ -368,8 +327,35 @@
         document.getElementById('home-view-wrapper').style.display = 'none';
         document.getElementById('shop-view').style.display = 'none';
         document.getElementById('checkout-view').style.display = 'block';
-        const list = document.getElementById('cart-items-display'); list.innerHTML = "";
-        cart.forEach(img => list.innerHTML += `<img src="${img}" style="width:150px; border:5px solid #ee4d2d; border-radius:25px; background:white; padding:20px; height:150px; object-fit:contain;">`);
+        
+        const list = document.getElementById('receipt-list'); list.innerHTML = "";
+        
+        // Group items to show quantity
+        const grouped = {};
+        cart.forEach(item => {
+            if(!grouped[item.type]) grouped[item.type] = { count: 0, price: item.price, img: item.img };
+            grouped[item.type].count++;
+        });
+
+        let grandTotal = 0;
+        for (let key in grouped) {
+            const item = grouped[key];
+            const subtotal = item.count * item.price;
+            grandTotal += subtotal;
+            list.innerHTML += `
+                <div class="receipt-row">
+                    <div class="receipt-item-info">
+                        <img src="${item.img}" class="receipt-img">
+                        <div>
+                            <div style="text-transform: capitalize; font-weight:bold;">${key}</div>
+                            <div class="receipt-math">${item.count} x $${item.price}</div>
+                        </div>
+                    </div>
+                    <div class="receipt-subtotal">$${subtotal}</div>
+                </div>`;
+        }
+
+        document.getElementById('receipt-total').innerText = "$" + grandTotal;
         document.getElementById('final-change-text').innerText = "Remaining Change: $" + change;
     }
 
